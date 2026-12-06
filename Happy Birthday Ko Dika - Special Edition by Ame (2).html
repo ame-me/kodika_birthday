@@ -1,0 +1,1559 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <title>Identity Verification: Ko Dika 🎉 — Crafted by Ame</title>
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Fredoka:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+            display: ['"Fredoka"', 'sans-serif'],
+            hand: ['"Caveat"', 'cursive'],
+          },
+          colors: {
+            cream: '#FFFBF4',
+            coral: '#FF6B57',
+            sunny: '#FFD166',
+            tealpop: '#06D6A0',
+            slateink: '#1E293B',
+            cyberdark: '#0F172A',
+          },
+          animation: {
+            'bounce-slow': 'bounceSlow 2s infinite',
+            'float': 'float 3.5s ease-in-out infinite',
+            'pulse-ring': 'pulseRing 1.6s cubic-bezier(0.24, 0, 0.38, 1) infinite',
+            'spin-slow': 'spin 8s linear infinite',
+            'flame': 'flame 0.35s ease-in-out infinite alternate',
+            'scan-line': 'scanLine 1.6s linear infinite',
+            'pointer-bob': 'pointerBob 1s ease-in-out infinite',
+          },
+          keyframes: {
+            bounceSlow: {
+              '0%, 100%': { transform: 'translateY(0)' },
+              '50%': { transform: 'translateY(-8px)' },
+            },
+            float: {
+              '0%, 100%': { transform: 'translateY(0px) rotate(0deg)' },
+              '50%': { transform: 'translateY(-8px) rotate(3deg)' },
+            },
+            pulseRing: {
+              '0%': { transform: 'scale(0.96)', boxShadow: '0 0 0 0 rgba(56, 189, 248, 0.7)' },
+              '70%': { transform: 'scale(1.02)', boxShadow: '0 0 0 20px rgba(56, 189, 248, 0)' },
+              '100%': { transform: 'scale(0.96)', boxShadow: '0 0 0 0 rgba(56, 189, 248, 0)' },
+            },
+            flame: {
+              '0%': { transform: 'scale(1) skewX(-3deg)', opacity: '0.95' },
+              '100%': { transform: 'scale(1.14) skewX(4deg)', opacity: '1' },
+            },
+            scanLine: {
+              '0%': { top: '10%' },
+              '50%': { top: '85%' },
+              '100%': { top: '10%' },
+            },
+            pointerBob: {
+              '0%, 100%': { transform: 'translateY(0)' },
+              '50%': { transform: 'translateY(6px)' },
+            }
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    :root {
+      --sat: env(safe-area-inset-top, 0px);
+      --sab: env(safe-area-inset-bottom, 0px);
+    }
+
+    * {
+      -webkit-tap-highlight-color: transparent;
+      box-sizing: border-box;
+    }
+
+    html, body {
+      touch-action: manipulation;
+    }
+
+    body {
+      background-color: #0F172A;
+      color: #1E293B;
+      overflow-x: hidden;
+      padding-top: var(--sat);
+      padding-bottom: calc(var(--sab) + 1.5rem);
+      transition: background-color 0.7s ease;
+    }
+
+    body.party-mode {
+      background-color: #FFFBF4;
+      background-image:
+        radial-gradient(at 10% 12%, rgba(255, 209, 102, 0.35) 0px, transparent 50%),
+        radial-gradient(at 90% 20%, rgba(255, 107, 87, 0.22) 0px, transparent 50%),
+        radial-gradient(at 50% 88%, rgba(6, 214, 160, 0.2) 0px, transparent 55%);
+      background-attachment: fixed;
+    }
+
+    /* Native button & interactive touch optimization for iOS Safari & Android WebView */
+    button, .interactive-btn {
+      cursor: pointer;
+      touch-action: manipulation;
+      -webkit-tap-highlight-color: transparent;
+      -webkit-user-select: none;
+      user-select: none;
+      position: relative;
+      z-index: 20;
+      pointer-events: auto;
+    }
+
+    /* Decorative layers MUST never intercept touch or click events */
+    #confetti-canvas, .decor-layer {
+      pointer-events: none !important;
+    }
+
+    /* 3D Flip Card */
+    .perspective-1000 {
+      perspective: 1000px;
+      -webkit-perspective: 1000px;
+    }
+    .transform-style-3d {
+      transform-style: preserve-3d;
+      -webkit-transform-style: preserve-3d;
+      transition: transform 0.6s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+    .backface-hidden {
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
+    }
+    .rotate-y-180,
+    .prayer-card.flipped .card-inner {
+      transform: rotateY(180deg);
+      -webkit-transform: rotateY(180deg);
+    }
+
+    /* Smoke Puff */
+    @keyframes smokeRise {
+      0% { opacity: 0.85; transform: translateY(0) scale(0.6); }
+      100% { opacity: 0; transform: translateY(-42px) scale(1.9); }
+    }
+    .smoke-puff {
+      animation: smokeRise 1.3s ease-out forwards;
+    }
+
+    /* Pop-in */
+    @keyframes popIn {
+      0% { opacity: 0; transform: translateY(20px) scale(0.96); }
+      100% { opacity: 1; transform: translateY(0) scale(1); }
+    }
+    .pop-in {
+      animation: popIn 0.55s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    /* Emoji Rain */
+    @keyframes emojiFall {
+      0% { transform: translateY(-10vh) rotate(0deg); opacity: 1; }
+      100% { transform: translateY(108vh) rotate(360deg); opacity: 0.85; }
+    }
+    .falling-emoji {
+      position: fixed;
+      top: -40px;
+      z-index: 60;
+      pointer-events: none !important;
+      user-select: none;
+      animation: emojiFall linear forwards;
+    }
+
+    /* Screen Shake & Box Shuffle */
+    @keyframes screenShake {
+      0%, 100% { transform: translateX(0); }
+      20% { transform: translateX(-7px) rotate(-0.6deg); }
+      40% { transform: translateX(7px) rotate(0.6deg); }
+      60% { transform: translateX(-5px) rotate(-0.4deg); }
+      80% { transform: translateX(5px) rotate(0.4deg); }
+    }
+    .shake-effect {
+      animation: screenShake 0.45s cubic-bezier(.36,.07,.19,.97) both;
+    }
+
+    @keyframes boxShuffle {
+      0% { transform: scale(1) translateY(0); }
+      30% { transform: scale(0.88) translateY(-14px) rotate(-8deg); }
+      65% { transform: scale(1.06) translateY(6px) rotate(8deg); }
+      100% { transform: scale(1) translateY(0) rotate(0deg); }
+    }
+    .shuffle-anim {
+      animation: boxShuffle 0.55s ease-in-out;
+    }
+  </style>
+</head>
+<body class="min-h-screen antialiased selection:bg-coral/20 selection:text-coral">
+
+  <!-- Confetti Canvas (Strictly non-blocking) -->
+  <canvas id="confetti-canvas" class="fixed inset-0 w-full h-full z-40 pointer-events-none"></canvas>
+
+  <!-- Floating Music & Status Bar (Revealed after Plot Twist) -->
+  <header id="top-bar" class="hidden fixed top-0 left-0 right-0 z-50 px-4 pt-3 pb-2 pointer-events-none" style="padding-top: calc(var(--sat) + 0.75rem);">
+    <div class="max-w-md mx-auto flex items-center justify-between bg-white/95 backdrop-blur-md border border-amber-200/80 shadow-md rounded-full px-3.5 py-2 pointer-events-auto">
+      <div class="flex items-center gap-2 pointer-events-none">
+        <span class="inline-flex items-center justify-center w-6 h-6 rounded-full bg-coral/15 text-coral text-xs">🎉</span>
+        <span class="text-xs font-bold tracking-wide text-slateink">VIP Pass: <span class="text-coral">Ko Dika</span></span>
+      </div>
+
+      <button id="music-toggle-btn" type="button" aria-label="Toggle Musik Upbeat" class="flex items-center gap-1.5 bg-slateink hover:bg-slate-800 text-white text-xs font-semibold px-3.5 py-2 rounded-full shadow-sm active:scale-95 transition">
+        <span id="music-icon" class="text-sm leading-none pointer-events-none">🔇</span>
+        <span id="music-label" class="pointer-events-none">Standby</span>
+      </button>
+    </div>
+  </header>
+
+  <!-- ==================== SCREEN 1: IDENTITY VERIFICATION -> PLOT TWIST ==================== -->
+  <main id="stage-security" class="min-h-screen flex flex-col items-center justify-center px-5 py-8 text-slate-100 relative overflow-hidden z-20">
+    
+    <!-- Subtle Tech Grid Background -->
+    <div class="decor-layer absolute inset-0 opacity-10" style="background-image: radial-gradient(#38BDF8 1px, transparent 1px); background-size: 22px 22px;"></div>
+
+    <div class="max-w-sm w-full relative z-30 space-y-5">
+      <!-- Top System Badge -->
+      <div class="flex items-center justify-between bg-slate-800/90 border border-slate-700 rounded-full px-3.5 py-1.5 text-[11px] font-mono text-sky-400">
+        <span class="flex items-center gap-1.5">
+          <span class="w-2 h-2 rounded-full bg-emerald-400 animate-ping pointer-events-none"></span>
+          IDENTITY VERIFICATION
+        </span>
+        <span class="text-slate-400">by Ame</span>
+      </div>
+
+      <!-- Main Scanner Card -->
+      <div id="scanner-card" class="bg-slate-900/95 border border-slate-700/80 rounded-3xl p-6 shadow-2xl space-y-4 text-center transition-all duration-500 relative z-30">
+        <div class="space-y-1.5">
+          <p id="sec-subtitle" class="text-xs font-mono uppercase tracking-widest text-sky-400">
+            Protokol Akses Khusus
+          </p>
+          <h1 id="sec-title" class="font-display text-2xl sm:text-3xl font-bold text-white leading-snug">
+            Verifikasi Pengguna:<br />
+            <span class="text-sky-400">"Ko Dika"</span>
+          </h1>
+          <p id="sec-desc" class="text-xs text-slate-400 leading-relaxed">
+            Sistem mendeteksi profil pekerja keras tingkat tinggi. Konfirmasi identitasmu sekarang untuk membuka file rahasia.
+          </p>
+        </div>
+
+        <!-- Clear Flashing Tap Instruction Banner -->
+        <div id="tap-instruction-pill" class="inline-flex flex-col items-center gap-1 bg-sky-500/15 border border-sky-400/40 rounded-2xl px-4 py-2 text-sky-300">
+          <span class="text-xs font-extrabold tracking-wide uppercase animate-pulse">
+            👆 KETUK SIDIK JARI DI BAWAH INI UNTUK VERIFIKASI
+          </span>
+          <span class="text-base leading-none animate-pointer-bob pointer-events-none">⬇️</span>
+        </div>
+
+        <!-- Fingerprint Circle + Wide Fallback Button -->
+        <div class="py-2 flex flex-col items-center justify-center relative z-30">
+          <div class="relative flex items-center justify-center w-36 h-36">
+            <!-- Rotating Dashed Radar Ring (pointer-events-none) -->
+            <div class="decor-layer absolute inset-0 rounded-full border border-dashed border-sky-400/50 animate-spin-slow"></div>
+
+            <button id="scan-btn" type="button" aria-label="Ketuk Sidik Jari di Sini untuk Verifikasi" class="w-28 h-28 rounded-full bg-slate-800 border-2 border-sky-400 flex flex-col items-center justify-center text-sky-400 animate-pulse-ring active:scale-90 transition-transform focus:outline-none">
+              <div id="scan-laser" class="hidden decor-layer absolute left-0 right-0 h-0.5 bg-emerald-400 shadow-[0_0_8px_#34D399] animate-scan-line"></div>
+              
+              <svg id="fingerprint-svg" class="w-12 h-12 transition-colors duration-300 pointer-events-none" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M2 12C2 6.5 6.5 2 12 2a10 10 0 0 1 8 4" />
+                <path d="M5 19.5C5.5 18 6 15 6 12c0-.7.12-1.37.34-2" />
+                <path d="M17.29 21.02c.12-.6.43-2.3.5-3.02" />
+                <path d="M12 10a2 2 0 0 0-2 2c0 1.02-.1 2.51-.26 4" />
+                <path d="M8.65 22c.21-.66.45-1.32.57-2" />
+                <path d="M14 13.12c0 2.38 0 6.38-1 8.88" />
+                <path d="M2 16h.01" />
+                <path d="M21.8 16c.2-2 .131-5.354 0-6" />
+                <path d="M9 6.8a6 6 0 0 1 9 5.2c0 .47 0 1.17-.02 2" />
+              </svg>
+              <span id="scan-btn-label" class="text-[10px] font-mono font-extrabold uppercase tracking-wider mt-1.5 text-white bg-sky-500/30 px-2 py-0.5 rounded-full pointer-events-none">TAP DI SINI</span>
+            </button>
+          </div>
+
+          <!-- Wide Easy-to-Tap Button -->
+          <button id="alt-verify-btn" type="button" class="mt-3 w-full max-w-[265px] bg-sky-500 hover:bg-sky-400 active:bg-sky-600 text-slate-950 font-mono font-extrabold text-xs tracking-wider py-3.5 px-4 rounded-2xl shadow-lg shadow-sky-500/25 active:scale-95 transition">
+            [ TAP UNTUK MULAI VERIFIKASI ]
+          </button>
+        </div>
+
+        <!-- Progress Bar & Status Log -->
+        <div class="space-y-2">
+          <div class="w-full h-2.5 bg-slate-800 rounded-full overflow-hidden p-0.5 border border-slate-700">
+            <div id="scan-progress" class="h-full w-0 bg-gradient-to-r from-sky-400 to-emerald-400 rounded-full transition-all duration-300"></div>
+          </div>
+          <p id="scan-log" class="text-[11px] font-mono text-slate-400 min-h-[1.25rem]">
+            Status: Menunggu sentuhan jari Ko Dika...
+          </p>
+        </div>
+
+        <!-- Plot Twist Alert Box (4.8 Seconds Countdown + Manual Skip) -->
+        <div id="plot-twist-banner" class="hidden bg-gradient-to-r from-coral via-amber-500 to-coral text-white rounded-2xl p-4 shadow-lg space-y-2.5 transform scale-105 transition-all relative z-30">
+          <p class="text-xs font-extrabold uppercase tracking-wider">🚨 ALERT: SYSTEM OVERLOAD! 🚨</p>
+          <p class="font-display text-lg font-bold leading-tight">
+            Terdeteksi Terlalu Keren, Pekerja Keras Tingkat Dewa, & Hari Ini Ulang Tahun! 🥳🎉
+          </p>
+          <p class="text-[11px] text-white/95">Menyiapkan ruang kejutan spesial dalam beberapa detik...</p>
+
+          <!-- Smooth Countdown Progress Bar -->
+          <div class="w-full h-2 bg-black/25 rounded-full overflow-hidden p-0.5">
+            <div id="alert-countdown-bar" class="h-full w-full bg-white rounded-full"></div>
+          </div>
+
+          <!-- Manual Skip Button -->
+          <div class="pt-1">
+            <button id="skip-alert-btn" type="button" class="inline-flex items-center justify-center gap-1.5 bg-white text-coral hover:bg-amber-50 font-extrabold text-xs px-5 py-2.5 rounded-full shadow-md active:scale-95 transition">
+              <span class="pointer-events-none">Lanjut Sekarang ➔</span>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Watermark -->
+      <p class="text-center text-[11px] font-mono text-slate-400">
+        Sistem ini dibuat khusus oleh <span class="text-sky-400 font-bold">Ame</span> ✨
+      </p>
+    </div>
+  </main>
+
+  <!-- ==================== SCREEN 2: MULTI-STAGE PRANK MYSTERY BOXES ==================== -->
+  <section id="stage-gacha" class="hidden min-h-screen flex flex-col items-center justify-center px-5 py-20 relative z-30">
+    <div id="gacha-container" class="max-w-md w-full space-y-6 text-center pop-in">
+      <div class="space-y-2">
+        <span class="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full bg-sunny/40 text-slateink text-xs font-bold">
+          🎁 Mini-Game Kejutan dari Ame
+        </span>
+        <h2 class="font-display text-3xl font-bold text-slateink leading-tight">
+          Pilih 1 Kotak Kejutanmu, <span class="text-coral">Ko Dika!</span>
+        </h2>
+        <p id="gacha-subtitle" class="text-xs sm:text-sm text-slate-600 px-2">
+          Di balik 3 kotak misteri ini tersembunyi <strong>VIP Birthday Access</strong> ke kartu utamamu. Coba ketuk salah satu kotak!
+        </p>
+      </div>
+
+      <!-- 3 Interactive Mystery Boxes -->
+      <div id="gacha-grid" class="grid grid-cols-3 gap-3 pt-2 relative z-30">
+        <button type="button" onclick="handleMysteryBoxTap(this)" class="gacha-box group bg-white border-2 border-amber-200 hover:border-coral rounded-3xl p-4 shadow-lg flex flex-col items-center justify-center aspect-square active:scale-90 transition-all animate-bounce-slow">
+          <span class="box-emoji text-4xl sm:text-5xl transition-transform group-hover:scale-110 pointer-events-none">🎁</span>
+          <span class="box-tag mt-2 text-[11px] font-bold text-slateink bg-amber-100 px-2.5 py-0.5 rounded-full pointer-events-none">Kotak #1</span>
+        </button>
+
+        <button type="button" onclick="handleMysteryBoxTap(this)" style="animation-delay: 0.25s;" class="gacha-box group bg-white border-2 border-teal-200 hover:border-coral rounded-3xl p-4 shadow-lg flex flex-col items-center justify-center aspect-square active:scale-90 transition-all animate-bounce-slow">
+          <span class="box-emoji text-4xl sm:text-5xl transition-transform group-hover:scale-110 pointer-events-none">🎀</span>
+          <span class="box-tag mt-2 text-[11px] font-bold text-slateink bg-teal-100 px-2.5 py-0.5 rounded-full pointer-events-none">Kotak #2</span>
+        </button>
+
+        <button type="button" onclick="handleMysteryBoxTap(this)" style="animation-delay: 0.5s;" class="gacha-box group bg-white border-2 border-rose-200 hover:border-coral rounded-3xl p-4 shadow-lg flex flex-col items-center justify-center aspect-square active:scale-90 transition-all animate-bounce-slow">
+          <span class="box-emoji text-4xl sm:text-5xl transition-transform group-hover:scale-110 pointer-events-none">🎊</span>
+          <span class="box-tag mt-2 text-[11px] font-bold text-slateink bg-rose-100 px-2.5 py-0.5 rounded-full pointer-events-none">Kotak #3</span>
+        </button>
+      </div>
+
+      <!-- Gacha Result Feedback Card -->
+      <div id="gacha-feedback" class="hidden bg-white rounded-3xl p-5 shadow-xl border-2 border-sunny space-y-3 transition-all relative z-30">
+        <div id="gacha-result-emoji" class="text-4xl">🔒</div>
+        <h3 id="gacha-result-title" class="font-display text-xl font-bold text-slateink">PRANK!</h3>
+        <p id="gacha-result-desc" class="text-xs sm:text-sm text-slate-600 leading-relaxed"></p>
+        
+        <!-- Prank Dodging Button + Final VIP Access Button -->
+        <div id="gacha-next-cta" class="hidden pt-2 relative min-h-[60px] flex items-center justify-center">
+          <button id="runaway-claim-btn" type="button" class="bg-amber-400 hover:bg-amber-300 text-slateink font-extrabold text-xs sm:text-sm py-3.5 px-5 rounded-2xl shadow-md transition-transform duration-200">
+            Klaim Hadiah Utama 🎁
+          </button>
+          <button id="enter-main-card-btn" type="button" class="hidden w-full bg-coral hover:bg-coral/90 text-white font-bold text-sm py-3.5 px-6 rounded-2xl shadow-lg shadow-coral/30 active:scale-95 transition">
+            Buka Kartu Spesial Ko Dika ✨
+          </button>
+        </div>
+      </div>
+
+      <p class="text-[11px] text-slate-500 font-medium pt-2">
+        Sistem ini dibuat khusus oleh <span class="text-coral font-bold">Ame</span> ✨
+      </p>
+    </div>
+  </section>
+
+  <!-- ==================== SCREEN 3: MAIN PERSONAL BIRTHDAY CARD ==================== -->
+  <section id="stage-main-card" class="hidden max-w-md mx-auto px-4 pt-20 pb-8 space-y-7 relative z-30">
+
+    <!-- 1. HERO HEADER & DUAL POLAROID PHOTO GALLERY (GOOGLE DRIVE INTEGRATED) -->
+    <div class="pop-in bg-white rounded-3xl p-5 sm:p-6 shadow-xl shadow-slate-900/5 border border-amber-100 relative overflow-hidden">
+      <div class="decor-layer absolute top-3.5 left-4 text-xl animate-float select-none">🚀</div>
+      <div class="decor-layer absolute top-3.5 right-4 text-xl animate-float select-none" style="animation-delay: 1s;">✨</div>
+
+      <div class="text-center space-y-1.5 mt-1">
+        <span class="inline-block px-3.5 py-1 rounded-full bg-sunny/45 text-slateink text-xs font-extrabold tracking-wide">
+          LEVEL UP DAY! 🎂🔥
+        </span>
+        <h1 class="font-display text-3xl sm:text-4xl font-bold text-slateink leading-tight">
+          Happy Birthday,<br />
+          <span class="text-coral">Ko Dika! 🎉</span>
+        </h1>
+        <p class="text-xs sm:text-sm text-slate-500">
+          Untuk Koko hebat yang selalu bikin kagum lewat kerja keras dan ketulusannya.
+        </p>
+      </div>
+
+      <!-- Interactive Polaroid Gallery -->
+      <div class="mt-5 relative mx-auto max-w-[295px]">
+        <div class="decor-layer w-24 h-5 bg-tealpop/50 mx-auto -mb-2.5 relative z-20 rotate-[-2deg] rounded-xs"></div>
+        <span class="decor-layer absolute -left-3 top-6 z-30 text-2xl rotate-[-12deg] drop-shadow-xs select-none">😎</span>
+        <span class="decor-layer absolute -right-3 bottom-12 z-30 text-2xl rotate-[12deg] drop-shadow-xs select-none">⭐</span>
+
+        <div id="polaroid-card" class="bg-[#FFFDF9] p-3 pb-4 rounded-2xl shadow-lg border border-amber-200/80 transform rotate-[1deg] transition-all duration-300 hover:rotate-0 relative z-20">
+          <!-- Photo Area (Tap anywhere on photo or arrows to switch) -->
+          <div class="relative w-full aspect-[4/5] rounded-xl overflow-hidden bg-slate-900">
+            
+            <!-- Slide 1: Ko Dika Photo 1 -->
+            <img id="photo-slide-0" src="https://drive.google.com/thumbnail?id=1XzKW_ZPK3EsgHZisx7YmBZ-G4I0EdxHU&sz=w1000" onerror="if(!this.dataset.tried){this.dataset.tried='1';this.src='https://lh3.googleusercontent.com/d/1XzKW_ZPK3EsgHZisx7YmBZ-G4I0EdxHU';}" alt="Ko Dika Night View 1" class="w-full h-full object-cover transition-opacity duration-500 opacity-100 pointer-events-none" style="object-position: center 35%;" />
+            
+            <!-- Slide 2: Ko Dika Photo 2 -->
+            <img id="photo-slide-1" src="https://drive.google.com/thumbnail?id=11nbeUF43SJaJHMQqpc2zMrkqSIXeRwze&sz=w1000" onerror="if(!this.dataset.tried){this.dataset.tried='1';this.src='https://lh3.googleusercontent.com/d/11nbeUF43SJaJHMQqpc2zMrkqSIXeRwze';}" alt="Ko Dika Night View 2" class="absolute inset-0 w-full h-full object-cover transition-opacity duration-500 opacity-0 pointer-events-none" style="object-position: center 35%;" />
+
+            <!-- Full-Area Tap Overlay Button for Photo Switch -->
+            <button id="photo-tap-area" type="button" aria-label="Ganti Foto Ko Dika" class="absolute inset-0 w-full h-full bg-transparent border-0 z-20"></button>
+
+            <!-- Slide Counter Pill -->
+            <div class="decor-layer absolute top-2.5 right-2.5 z-30 bg-slateink/75 backdrop-blur-xs text-white text-[10px] font-bold px-2.5 py-1 rounded-full flex items-center gap-1">
+              <span id="photo-counter-text">1 / 2</span>
+              <span>• Tap foto</span>
+            </div>
+
+            <!-- Left/Right Navigation Arrows -->
+            <button id="prev-photo-btn" type="button" aria-label="Foto Sebelumnya" class="absolute left-2 top-1/2 -translate-y-1/2 z-30 w-9 h-9 rounded-full bg-white/95 hover:bg-white text-slateink font-bold text-lg flex items-center justify-center shadow-md active:scale-90 transition">
+              ‹
+            </button>
+            <button id="next-photo-btn" type="button" aria-label="Foto Berikutnya" class="absolute right-2 top-1/2 -translate-y-1/2 z-30 w-9 h-9 rounded-full bg-white/95 hover:bg-white text-slateink font-bold text-lg flex items-center justify-center shadow-md active:scale-90 transition">
+              ›
+            </button>
+          </div>
+
+          <!-- Dots Indicator -->
+          <div class="decor-layer flex items-center justify-center gap-1.5 mt-2.5">
+            <span id="dot-0" class="w-4 h-1.5 rounded-full bg-coral transition-all"></span>
+            <span id="dot-1" class="w-1.5 h-1.5 rounded-full bg-slate-300 transition-all"></span>
+          </div>
+
+          <!-- Handwritten Polaroid Caption -->
+          <div class="decor-layer pt-2 text-center">
+            <p id="polaroid-caption" class="font-hand text-2xl font-bold text-slateink leading-none">
+              Ko Dika — Always Moving Forward ✨
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 2. TOUCHING APPRECIATION LETTER -->
+    <div class="bg-white rounded-3xl p-5 sm:p-6 shadow-lg shadow-slate-900/5 border border-amber-100 space-y-4">
+      <div class="flex items-center justify-between">
+        <div class="flex items-center gap-2.5">
+          <span class="w-9 h-9 rounded-2xl bg-coral/15 text-coral flex items-center justify-center text-lg">💌</span>
+          <h2 class="font-display text-xl font-bold text-slateink">Catatan Kecil buat Ko Dika</h2>
+        </div>
+        <span class="text-xs font-bold px-2.5 py-1 rounded-full bg-amber-100 text-amber-800">Dari Ame</span>
+      </div>
+
+      <div class="space-y-3.5 text-sm text-slate-700 leading-relaxed">
+        <p>
+          Selamat ulang tahun, <strong class="text-slateink font-bold">Ko Dika!</strong> 🥳🎂 Di hari spesial bertambahnya usia ini, Ame pengen bilang terima kasih dan kasih apresiasi tulus buat Ko Dika.
+        </p>
+        <p>
+          Jujur, melihat perjuangan Ko Dika selama ini sampai akhirnya bisa berdiri di titik pencapaian sekarang itu selalu bikin kagum. Semua proses panjang, lembur, dan <strong class="text-coral font-bold">kerja keras</strong> yang Ko Dika jalani pelan-pelan nunjukin hasil yang nyata—dan itu jadi penyemangat tersendiri buat orang-orang di sekitar Ko Dika.
+        </p>
+        <p>
+          Nggak semua orang tahu seberapa besar tenaga dan pikiran yang sudah Ko Dika curahkan di balik setiap pencapaian itu. Jadi di umur yang baru ini, Ame pengen ngingetin supaya Ko Dika tetap jaga kesehatan, jangan lupa kasih waktu istirahat buat diri sendiri di tengah padatnya aktivitas, dan terus melangkah dengan penuh semangat!
+        </p>
+        <div class="bg-gradient-to-r from-amber-50 to-orange-50 border-l-4 border-coral p-4 rounded-r-2xl space-y-1">
+          <p class="italic text-slateink font-semibold text-xs sm:text-sm leading-relaxed">
+            "Terima kasih sudah jadi Koko yang selalu asik, suportif, dan penuh energi positif. Teruslah bersinar di usia yang baru ini, Ko Dika—hal-hal hebat berikutnya pasti segera menyusul!" ✨
+          </p>
+        </div>
+      </div>
+    </div>
+
+    <!-- 3. INTERACTIVE 3D FLIP PRAYER CARDS -->
+    <div class="space-y-3">
+      <div class="flex items-center justify-between px-1">
+        <div>
+          <h2 class="font-display text-xl font-bold text-slateink">4 Kartu Doa Buat Ko Dika 🙏</h2>
+          <p class="text-xs text-slate-500">Ketuk tiap kartunya untuk buka doanya ya!</p>
+        </div>
+        <span class="text-xs bg-tealpop/20 text-slateink font-bold px-3 py-1 rounded-full">Tap to Flip</span>
+      </div>
+
+      <div class="grid grid-cols-2 gap-3 relative z-30">
+        <!-- Prayer 1 -->
+        <button type="button" class="prayer-card perspective-1000 h-44 w-full text-center bg-transparent border-0 p-0">
+          <div class="card-inner relative w-full h-full transform-style-3d rounded-3xl shadow-md pointer-events-none">
+            <div class="backface-hidden absolute inset-0 bg-gradient-to-br from-[#FFF3D1] to-[#FFE29A] rounded-3xl p-4 flex flex-col items-center justify-center text-center border-2 border-white">
+              <span class="text-3xl mb-1.5">💪</span>
+              <h3 class="font-display font-bold text-sm text-slateink leading-snug">Kesehatan & Energi Prima</h3>
+              <span class="mt-2.5 text-[10px] font-bold uppercase tracking-wider text-amber-900 bg-white/85 px-2.5 py-0.5 rounded-full">Buka Doa</span>
+            </div>
+            <div class="backface-hidden rotate-y-180 absolute inset-0 bg-slateink text-white rounded-3xl p-3.5 flex flex-col items-center justify-center text-center">
+              <p class="text-xs leading-relaxed text-slate-100">
+                Semoga Ko Dika selalu dikaruniai kesehatan prima, stamina yang kuat di tengah kesibukan, dan ketenangan hati di setiap langkah! 🤍
+              </p>
+            </div>
+          </div>
+        </button>
+
+        <!-- Prayer 2 -->
+        <button type="button" class="prayer-card perspective-1000 h-44 w-full text-center bg-transparent border-0 p-0">
+          <div class="card-inner relative w-full h-full transform-style-3d rounded-3xl shadow-md pointer-events-none">
+            <div class="backface-hidden absolute inset-0 bg-gradient-to-br from-[#D8F8EE] to-[#B5EFE0] rounded-3xl p-4 flex flex-col items-center justify-center text-center border-2 border-white">
+              <span class="text-3xl mb-1.5">📈</span>
+              <h3 class="font-display font-bold text-sm text-slateink leading-snug">Karier & Rezeki Melimpah</h3>
+              <span class="mt-2.5 text-[10px] font-bold uppercase tracking-wider text-teal-900 bg-white/85 px-2.5 py-0.5 rounded-full">Buka Doa</span>
+            </div>
+            <div class="backface-hidden rotate-y-180 absolute inset-0 bg-coral text-white rounded-3xl p-3.5 flex flex-col items-center justify-center text-center">
+              <p class="text-xs leading-relaxed text-white">
+                Semoga setiap kerja keras dan dedikasi Ko Dika terbayar berlipat ganda, rezekinya makin luas, dan kariernya terus melaju ke level tertinggi! 🚀
+              </p>
+            </div>
+          </div>
+        </button>
+
+        <!-- Prayer 3 -->
+        <button type="button" class="prayer-card perspective-1000 h-44 w-full text-center bg-transparent border-0 p-0">
+          <div class="card-inner relative w-full h-full transform-style-3d rounded-3xl shadow-md pointer-events-none">
+            <div class="backface-hidden absolute inset-0 bg-gradient-to-br from-[#FFE2DC] to-[#FFC8BD] rounded-3xl p-4 flex flex-col items-center justify-center text-center border-2 border-white">
+              <span class="text-3xl mb-1.5">🌟</span>
+              <h3 class="font-display font-bold text-sm text-slateink leading-snug">Dikelilingi Orang-Orang Tulus</h3>
+              <span class="mt-2.5 text-[10px] font-bold uppercase tracking-wider text-rose-900 bg-white/85 px-2.5 py-0.5 rounded-full">Buka Doa</span>
+            </div>
+            <div class="backface-hidden rotate-y-180 absolute inset-0 bg-[#2A9D8F] text-white rounded-3xl p-3.5 flex flex-col items-center justify-center text-center">
+              <p class="text-xs leading-relaxed text-white">
+                Karena Ko Dika selalu memberi dampak positif buat sekitar, semoga semesta selalu mempertemukan Ko Dika dengan orang-orang tulus! ✨
+              </p>
+            </div>
+          </div>
+        </button>
+
+        <!-- Prayer 4 -->
+        <button type="button" class="prayer-card perspective-1000 h-44 w-full text-center bg-transparent border-0 p-0">
+          <div class="card-inner relative w-full h-full transform-style-3d rounded-3xl shadow-md pointer-events-none">
+            <div class="backface-hidden absolute inset-0 bg-gradient-to-br from-[#E0E7FF] to-[#C7D2FE] rounded-3xl p-4 flex flex-col items-center justify-center text-center border-2 border-white">
+              <span class="text-3xl mb-1.5">🎯</span>
+              <h3 class="font-display font-bold text-sm text-slateink leading-snug">Semua Rencana & Harapan Terwujud</h3>
+              <span class="mt-2.5 text-[10px] font-bold uppercase tracking-wider text-indigo-900 bg-white/85 px-2.5 py-0.5 rounded-full">Buka Doa</span>
+            </div>
+            <div class="backface-hidden rotate-y-180 absolute inset-0 bg-[#4338CA] text-white rounded-3xl p-3.5 flex flex-col items-center justify-center text-center">
+              <p class="text-xs leading-relaxed text-white">
+                Semoga seluruh rencana besar dan impian terbaik yang sedang Ko Dika perjuangkan di usia baru ini dimudahkan sampai terwujud! Amin! 🙌
+              </p>
+            </div>
+          </div>
+        </button>
+      </div>
+    </div>
+
+    <!-- 4. INTERACTIVE BIRTHDAY CAKE & CANDLE BLOW -->
+    <div class="bg-white rounded-3xl p-6 shadow-xl shadow-slate-900/5 border border-amber-100 text-center space-y-4 relative z-30">
+      <div class="space-y-1">
+        <span class="inline-block text-xs font-extrabold uppercase tracking-wider text-coral">Make a Wish Time ✨</span>
+        <h2 class="font-display text-2xl font-bold text-slateink">Tiup Lilinnya, Ko Dika!</h2>
+        <p id="candle-instruction" class="text-xs text-slate-500">
+          Ucapkan harapan terbaikmu dalam hati, lalu ketuk api lilin atau tombol tiup di bawah!
+        </p>
+      </div>
+
+      <!-- Interactive Birthday Cake Button -->
+      <button id="cake-interactive-area" type="button" aria-label="Ketuk untuk meniup lilin ulang tahun" class="relative mx-auto w-56 h-48 flex items-center justify-center bg-transparent border-0">
+        <svg class="w-52 h-48 overflow-visible pointer-events-none" viewBox="0 0 220 200" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <ellipse cx="110" cy="178" rx="92" ry="12" fill="#E2E8F0" />
+          <ellipse cx="110" cy="175" rx="86" ry="9" fill="#F8FAFC" />
+
+          <rect x="42" y="128" width="136" height="45" rx="12" fill="#FFD166" />
+          <path d="M42 136 Q55 148 68 136 Q82 148 96 136 Q110 148 124 136 Q138 148 152 136 Q165 148 178 136 L178 128 L42 128 Z" fill="#FFFBF4" />
+
+          <rect x="60" y="90" width="100" height="40" rx="10" fill="#FF6B57" />
+          <path d="M60 98 Q72 110 85 98 Q98 110 110 98 Q122 110 135 98 Q148 110 160 98 L160 90 L60 90 Z" fill="#FFFBF4" />
+
+          <circle cx="78" cy="116" r="2.5" fill="#FFD166" />
+          <circle cx="110" cy="118" r="2.5" fill="#06D6A0" />
+          <circle cx="142" cy="115" r="2.5" fill="#FFFBF4" />
+          <circle cx="65" cy="156" r="3" fill="#FF6B57" />
+          <circle cx="110" cy="158" r="3" fill="#06D6A0" />
+          <circle cx="154" cy="155" r="3" fill="#1E293B" />
+
+          <rect x="104" y="54" width="12" height="36" rx="4" fill="#FFFBF4" stroke="#FF6B57" stroke-width="2" />
+          <line x1="104" y1="64" x2="116" y2="70" stroke="#06D6A0" stroke-width="2.5" />
+          <line x1="104" y1="76" x2="116" y2="82" stroke="#06D6A0" stroke-width="2.5" />
+          <line x1="110" y1="47" x2="110" y2="54" stroke="#1E293B" stroke-width="2.5" stroke-linecap="round" />
+
+          <g id="candle-flame-group" class="origin-[110px_42px] animate-flame">
+            <circle cx="110" cy="34" r="18" fill="#FFD166" opacity="0.4" />
+            <path d="M110 14 C121 28, 121 44, 110 47 C99 44, 99 28, 110 14 Z" fill="#F59E0B" />
+            <path d="M110 23 C115 31, 115 41, 110 44 C105 41, 105 31, 110 23 Z" fill="#FEF08A" />
+          </g>
+
+          <g id="candle-smoke-group" class="hidden">
+            <circle cx="110" cy="40" r="5" fill="#94A3B8" class="smoke-puff" />
+            <circle cx="106" cy="32" r="4" fill="#CBD5E1" class="smoke-puff" style="animation-delay: 0.15s;" />
+          </g>
+        </svg>
+      </button>
+
+      <button id="blow-candle-btn" type="button" class="inline-flex items-center gap-2 bg-coral hover:bg-coral/90 text-white font-bold text-xs px-6 py-3.5 rounded-full shadow-md active:scale-95 transition">
+        <span class="pointer-events-none">💨 Tiup Lilin Sekarang!</span>
+      </button>
+
+      <!-- Wish Success Box -->
+      <div id="wish-success-box" class="hidden bg-gradient-to-r from-amber-100 via-yellow-100 to-teal-100 rounded-2xl p-4 border border-amber-300 space-y-2">
+        <p class="font-display text-lg font-bold text-coral">
+          Make a wish, Ko Dika! ✨🥳
+        </p>
+        <p class="text-xs text-slate-700">
+          Semoga semua doa dan harapan terbaik Ko Dika hari ini langsung dikabulkan semesta! Amin! 🙏
+        </p>
+        <button id="relight-btn" type="button" class="mt-1 inline-flex items-center gap-1 text-xs font-bold text-slate-700 hover:text-slateink underline underline-offset-2 py-1.5 px-3">
+          <span class="pointer-events-none">🔥 Nyalakan lilin lagi</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- 5. FINAL SURPRISE & SPIRIT BOOSTER PASS -->
+    <div class="bg-gradient-to-br from-slateink to-slate-800 text-white rounded-3xl p-6 shadow-xl text-center space-y-4 relative z-30">
+      <div class="space-y-1">
+        <span class="text-xs font-mono uppercase tracking-widest text-sunny">Bonus Birthday Stage</span>
+        <h3 class="font-display text-xl font-bold">Satu Kejutan Terakhir dari Ame! 🎁</h3>
+        <p class="text-xs text-slate-300">Ketuk tombol di bawah untuk mengaktifkan booster semangat di hari ulang tahunmu!</p>
+      </div>
+
+      <button id="final-surprise-btn" type="button" class="w-full bg-sunny hover:bg-amber-300 text-slateink font-extrabold text-sm py-3.5 px-6 rounded-2xl shadow-lg shadow-sunny/25 active:scale-95 transition flex items-center justify-center gap-2">
+        <span class="pointer-events-none">🎉 Aktifkan Kejutan & Booster Semangat!</span>
+      </button>
+
+      <div id="special-coupon-card" class="hidden bg-white text-slateink rounded-2xl p-4 border-2 border-dashed border-coral text-left space-y-2 pop-in">
+        <div class="flex items-center justify-between">
+          <span class="text-[10px] font-extrabold uppercase tracking-wider bg-coral/15 text-coral px-2.5 py-0.5 rounded-full">Official Birthday Pass</span>
+          <span class="text-lg">🎂✨</span>
+        </div>
+        <h4 class="font-display text-lg font-bold text-slateink">Kartu Apresiasi & Energi Positif</h4>
+        <p class="text-xs text-slate-600 leading-relaxed">
+          Diberikan khusus kepada <strong>Ko Dika</strong> di hari ulang tahunnya atas dedikasi, ketulusan, dan kerja keras yang luar biasa. Semoga di usia yang baru ini selalu sehat, bahagia, dan makin sukses! Semangat terus, Ko! 🙌🔥
+        </p>
+        <div class="pt-1 flex items-center justify-between text-[10px] font-mono text-slate-400 border-t border-slate-100">
+          <span>ID: BDAY-PASS-KODIKA</span>
+          <span>SISTEM OLEH AME</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- 6. EXCLUSIVE WATERMARK FOOTER -->
+    <footer class="pt-3 pb-6 text-center space-y-2">
+      <div class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white border border-amber-200/80 shadow-sm">
+        <span class="text-xs font-bold text-slateink">
+          Sistem ini dibuat khusus oleh <span class="text-coral">Ame</span> ✨ • Special Birthday Edition for <span class="text-slateink">Ko Dika</span>
+        </span>
+      </div>
+    </footer>
+
+  </section>
+
+  <script>
+    // =========================================================================
+    // 1. CLEAN SINGLE-SCHEDULER WEB AUDIO ENGINE (ANTI-NABRAK & SPEAKER-SAFE)
+    // =========================================================================
+    let audioCtx = null;
+    let isMusicPlaying = false;
+    let musicTimerId = null;
+    let musicStartDelayId = null;
+    let playbackSessionId = 0;
+    let activeOscillators = new Set();
+    let beatStep = 0;
+
+    function ensureAudioContext() {
+      try {
+        const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+        if (!AudioContextClass) return null;
+        if (!audioCtx) {
+          audioCtx = new AudioContextClass();
+        }
+        if (audioCtx.state === 'suspended') {
+          audioCtx.resume().catch(function() {});
+        }
+        return audioCtx;
+      } catch (e) {
+        return null;
+      }
+    }
+
+    function stopAllActiveAudioNodes() {
+      if (musicStartDelayId) {
+        clearTimeout(musicStartDelayId);
+        musicStartDelayId = null;
+      }
+      if (musicTimerId) {
+        clearInterval(musicTimerId);
+        musicTimerId = null;
+      }
+      activeOscillators.forEach(function(osc) {
+        try {
+          osc.stop();
+          osc.disconnect();
+        } catch (e) {}
+      });
+      activeOscillators.clear();
+    }
+
+    function playCleanTone(options) {
+      try {
+        const ctx = ensureAudioContext();
+        if (!ctx) return;
+
+        const now = ctx.currentTime;
+        const startAt = options.startAt || now;
+        const duration = options.duration || 0.16;
+        const peakGain = options.gain || 0.12;
+        const type = options.type || 'triangle';
+        const freq = options.freq || 440;
+        const endFreq = options.endFreq || null;
+
+        const osc = ctx.createOscillator();
+        const filter = ctx.createBiquadFilter();
+        const gainNode = ctx.createGain();
+
+        osc.type = type;
+        osc.frequency.setValueAtTime(freq, startAt);
+        if (endFreq) {
+          osc.frequency.exponentialRampToValueAtTime(endFreq, startAt + duration * 0.85);
+        }
+
+        // Gentle low-pass filter to keep mobile speakers warm and prevent harsh clipping
+        filter.type = 'lowpass';
+        filter.frequency.setValueAtTime(options.filterFreq || 2400, startAt);
+
+        // Smooth attack & release envelope
+        gainNode.gain.setValueAtTime(0.0001, startAt);
+        gainNode.gain.linearRampToValueAtTime(peakGain, startAt + 0.015);
+        gainNode.gain.exponentialRampToValueAtTime(0.0001, startAt + duration);
+
+        osc.connect(filter);
+        filter.connect(gainNode);
+        gainNode.connect(ctx.destination);
+
+        activeOscillators.add(osc);
+        osc.onended = function() {
+          activeOscillators.delete(osc);
+          try {
+            osc.disconnect();
+            filter.disconnect();
+            gainNode.disconnect();
+          } catch (e) {}
+        };
+
+        osc.start(startAt);
+        osc.stop(startAt + duration + 0.02);
+      } catch (e) {}
+    }
+
+    function playSfx(freq, type, duration, vol) {
+      playCleanTone({
+        freq: freq,
+        type: type || 'sine',
+        duration: duration || 0.14,
+        gain: vol || 0.1,
+        filterFreq: 2600
+      });
+    }
+
+    function playFanfareSfx() {
+      const ctx = ensureAudioContext();
+      if (!ctx) return;
+      const baseTime = ctx.currentTime;
+      const notes = [523.25, 659.25, 783.99, 1046.50];
+      notes.forEach(function(f, idx) {
+        playCleanTone({
+          freq: f,
+          type: 'triangle',
+          startAt: baseTime + idx * 0.08,
+          duration: 0.20,
+          gain: 0.11,
+          filterFreq: 2800
+        });
+      });
+    }
+
+    // Tahap 1 Audio: Suara Tap Digital + Pemindaian Biometrik Futuristik (1.1 detik)
+    function playBiometricScanSfx() {
+      const ctx = ensureAudioContext();
+      if (!ctx) return;
+      const now = ctx.currentTime;
+
+      // Tap digital mantap di awal
+      playCleanTone({
+        freq: 320,
+        endFreq: 95,
+        type: 'sine',
+        startAt: now,
+        duration: 0.09,
+        gain: 0.16,
+        filterFreq: 1800
+      });
+
+      // Deret nada naik pemindaian biometrik selama 1.1 detik
+      const scanSteps = [440, 493.88, 554.37, 622.25, 698.46, 783.99, 880, 987.77, 1108.73];
+      scanSteps.forEach(function(freq, i) {
+        playCleanTone({
+          freq: freq,
+          type: 'sine',
+          startAt: now + 0.08 + i * 0.11,
+          duration: 0.10,
+          gain: 0.075,
+          filterFreq: 2600
+        });
+      });
+    }
+
+    // Tahap 2 Audio: Alarm Kejutan / Plot-Twist Sting (bukan lagu birthday)
+    function playPlotTwistAlarmSfx() {
+      const ctx = ensureAudioContext();
+      if (!ctx) return;
+      const now = ctx.currentTime;
+
+      // Double alert siren chirp + dramatic sting
+      const pattern = [
+        { f: 880, end: 1174.66, t: 0.00, d: 0.13, type: 'triangle', g: 0.13 },
+        { f: 880, end: 1174.66, t: 0.17, d: 0.13, type: 'triangle', g: 0.13 },
+        { f: 587.33, end: null,  t: 0.36, d: 0.12, type: 'sawtooth', g: 0.08 },
+        { f: 739.99, end: null,  t: 0.49, d: 0.12, type: 'sawtooth', g: 0.08 },
+        { f: 987.77, end: null,  t: 0.62, d: 0.28, type: 'triangle', g: 0.14 }
+      ];
+      pattern.forEach(function(p) {
+        playCleanTone({
+          freq: p.f,
+          endFreq: p.end,
+          type: p.type,
+          startAt: now + p.t,
+          duration: p.d,
+          gain: p.g,
+          filterFreq: 2400
+        });
+      });
+    }
+
+    // Crisp Noise Burst for Snare/Clap & Hi-Hat (Upbeat Birthday Groove)
+    function playPercussionBurst(options) {
+      try {
+        const ctx = ensureAudioContext();
+        if (!ctx) return;
+        const startAt = options.startAt || ctx.currentTime;
+        const duration = options.duration || 0.06;
+        const bufferSize = Math.floor(ctx.sampleRate * duration);
+        const noiseBuffer = ctx.createBuffer(1, bufferSize, ctx.sampleRate);
+        const output = noiseBuffer.getChannelData(0);
+        for (let i = 0; i < bufferSize; i++) {
+          output[i] = Math.random() * 2 - 1;
+        }
+
+        const noise = ctx.createBufferSource();
+        noise.buffer = noiseBuffer;
+
+        const filter = ctx.createBiquadFilter();
+        filter.type = options.filterType || 'highpass';
+        filter.frequency.setValueAtTime(options.filterFreq || 5000, startAt);
+
+        const gainNode = ctx.createGain();
+        gainNode.gain.setValueAtTime(0.0001, startAt);
+        gainNode.gain.linearRampToValueAtTime(options.gain || 0.06, startAt + 0.005);
+        gainNode.gain.exponentialRampToValueAtTime(0.0001, startAt + duration);
+
+        noise.connect(filter);
+        filter.connect(gainNode);
+        gainNode.connect(ctx.destination);
+
+        activeOscillators.add(noise);
+        noise.onended = function() {
+          activeOscillators.delete(noise);
+          try {
+            noise.disconnect();
+            filter.disconnect();
+            gainNode.disconnect();
+          } catch (e) {}
+        };
+
+        noise.start(startAt);
+        noise.stop(startAt + duration + 0.01);
+      } catch (e) {}
+    }
+
+    // Super Upbeat Happy Birthday Melody & Bouncy Bassline (142 BPM -> ~211ms per 8th-note step)
+    const hbMelody = [
+      261.63, 261.63, 293.66, 0, 261.63, 0, 349.23, 0, 329.63, 0, 0, 0,
+      261.63, 261.63, 293.66, 0, 261.63, 0, 392.00, 0, 349.23, 0, 0, 0,
+      261.63, 261.63, 523.25, 0, 440.00, 0, 349.23, 0, 329.63, 0, 293.66, 0,
+      466.16, 466.16, 440.00, 0, 349.23, 0, 392.00, 0, 349.23, 0, 0, 0
+    ];
+
+    const hbBassline = [
+      130.81, 0, 196.00, 0, 130.81, 0, 174.61, 0, 130.81, 0, 196.00, 0,
+      130.81, 0, 196.00, 0, 130.81, 0, 196.00, 0, 174.61, 0, 130.81, 0,
+      130.81, 0, 261.63, 0, 220.00, 0, 174.61, 0, 164.81, 0, 146.83, 0,
+      116.54, 0, 174.61, 0, 174.61, 0, 196.00, 0, 174.61, 0, 130.81, 0
+    ];
+
+    function triggerGrooveStep(sessionId) {
+      if (!isMusicPlaying || sessionId !== playbackSessionId) return;
+      const ctx = ensureAudioContext();
+      if (!ctx) return;
+
+      const idx = beatStep % hbMelody.length;
+      const note = hbMelody[idx];
+      const bass = hbBassline[idx];
+
+      // 1. Punchy Kick Drum on beats 1 & 3 (even multiples of 2)
+      if (idx % 4 === 0) {
+        playCleanTone({
+          freq: 150,
+          endFreq: 42,
+          type: 'sine',
+          duration: 0.11,
+          gain: 0.17,
+          filterFreq: 450
+        });
+      }
+
+      // 2. Crisp Snare / Clap on backbeats (idx % 4 === 2)
+      if (idx % 4 === 2) {
+        playPercussionBurst({
+          duration: 0.085,
+          filterType: 'bandpass',
+          filterFreq: 1850,
+          gain: 0.09
+        });
+      }
+
+      // 3. Rhythmic Hi-Hat on every 8th-note step
+      playPercussionBurst({
+        duration: idx % 2 === 1 ? 0.045 : 0.028,
+        filterType: 'highpass',
+        filterFreq: 6800,
+        gain: idx % 2 === 1 ? 0.042 : 0.022
+      });
+
+      // 4. Bouncy Bassline
+      if (bass > 0) {
+        playCleanTone({
+          freq: bass,
+          type: 'sine',
+          duration: 0.16,
+          gain: 0.11,
+          filterFreq: 650
+        });
+      }
+
+      // 5. Energetic Lead Melody + Bright Octave Shimmer
+      if (note > 0) {
+        playCleanTone({
+          freq: note,
+          type: 'triangle',
+          duration: 0.18,
+          gain: 0.12,
+          filterFreq: 3000
+        });
+        playCleanTone({
+          freq: note * 2,
+          type: 'sine',
+          duration: 0.13,
+          gain: 0.038,
+          filterFreq: 3800
+        });
+      }
+
+      beatStep++;
+    }
+
+    function startUpbeatMusic(delayMs) {
+      playbackSessionId++;
+      const currentSession = playbackSessionId;
+      stopAllActiveAudioNodes();
+
+      beatStep = 0;
+      isMusicPlaying = true;
+      updateMusicUI();
+      ensureAudioContext();
+
+      const startRunner = function() {
+        if (!isMusicPlaying || currentSession !== playbackSessionId) return;
+        triggerGrooveStep(currentSession);
+        musicTimerId = setInterval(function() {
+          triggerGrooveStep(currentSession);
+        }, 211); // 142 BPM Super Upbeat
+      };
+
+      if (delayMs && delayMs > 0) {
+        musicStartDelayId = setTimeout(startRunner, delayMs);
+      } else {
+        startRunner();
+      }
+    }
+
+    function stopUpbeatMusic() {
+      playbackSessionId++;
+      isMusicPlaying = false;
+      stopAllActiveAudioNodes();
+      updateMusicUI();
+    }
+
+    function toggleUpbeatMusic() {
+      if (isMusicPlaying) {
+        stopUpbeatMusic();
+      } else {
+        startUpbeatMusic(0);
+      }
+    }
+
+    function updateMusicUI() {
+      const icon = document.getElementById('music-icon');
+      const label = document.getElementById('music-label');
+      if (icon) icon.textContent = isMusicPlaying ? '🔊' : '🔇';
+      if (label) label.textContent = isMusicPlaying ? 'Beat ON' : 'Mute';
+    }
+
+    // =========================================================================
+    // 2. CONFETTI & EMOJI RAIN CELEBRATION ENGINE
+    // =========================================================================
+    const confettiCanvas = document.getElementById('confetti-canvas');
+    const confettiCtx = confettiCanvas ? confettiCanvas.getContext('2d') : null;
+    let confettiParticles = [];
+    let confettiAnimId = null;
+
+    function resizeConfettiCanvas() {
+      if (!confettiCanvas) return;
+      confettiCanvas.width = window.innerWidth;
+      confettiCanvas.height = window.innerHeight;
+    }
+    window.addEventListener('resize', resizeConfettiCanvas);
+    resizeConfettiCanvas();
+
+    function launchConfetti(count) {
+      count = count || 80;
+      if (!confettiCanvas || !confettiCtx) return;
+      const colors = ['#FF6B57', '#FFD166', '#06D6A0', '#38BDF8', '#F472B6', '#A78BFA'];
+      for (let i = 0; i < count; i++) {
+        confettiParticles.push({
+          x: Math.random() * confettiCanvas.width,
+          y: -15 - Math.random() * 80,
+          w: 7 + Math.random() * 6,
+          h: 10 + Math.random() * 8,
+          color: colors[Math.floor(Math.random() * colors.length)],
+          vx: (Math.random() - 0.5) * 4.5,
+          vy: 2.8 + Math.random() * 4.2,
+          rot: Math.random() * 360,
+          vRot: (Math.random() - 0.5) * 10
+        });
+      }
+      if (!confettiAnimId) renderConfettiLoop();
+    }
+
+    function renderConfettiLoop() {
+      if (!confettiCanvas || !confettiCtx) return;
+      confettiCtx.clearRect(0, 0, confettiCanvas.width, confettiCanvas.height);
+      confettiParticles.forEach(function(p) {
+        p.x += p.vx;
+        p.y += p.vy;
+        p.rot += p.vRot;
+        confettiCtx.save();
+        confettiCtx.translate(p.x, p.y);
+        confettiCtx.rotate((p.rot * Math.PI) / 180);
+        confettiCtx.fillStyle = p.color;
+        confettiCtx.fillRect(-p.w / 2, -p.h / 2, p.w, p.h);
+        confettiCtx.restore();
+      });
+      confettiParticles = confettiParticles.filter(function(p) {
+        return p.y < confettiCanvas.height + 30;
+      });
+      if (confettiParticles.length > 0) {
+        confettiAnimId = requestAnimationFrame(renderConfettiLoop);
+      } else {
+        confettiAnimId = null;
+      }
+    }
+
+    function triggerEmojiRain() {
+      const emojis = ['🎂', '🥳', '🎉', '✨', '🔥', '🚀', '🙌', '⭐'];
+      for (let i = 0; i < 26; i++) {
+        const span = document.createElement('span');
+        span.className = 'falling-emoji text-2xl sm:text-3xl';
+        span.textContent = emojis[Math.floor(Math.random() * emojis.length)];
+        span.style.left = (Math.random() * 94) + 'vw';
+        span.style.animationDuration = (2.4 + Math.random() * 1.8) + 's';
+        span.style.animationDelay = (Math.random() * 0.6) + 's';
+        document.body.appendChild(span);
+        setTimeout(function() {
+          span.remove();
+        }, 4500);
+      }
+    }
+
+    // =========================================================================
+    // 3. SCREEN 1: IDENTITY VERIFICATION -> PLOT TWIST (4.8s COUNTDOWN)
+    // =========================================================================
+    let isScanning = false;
+    let alertTimeoutId = null;
+
+    function startVerification() {
+      if (isScanning) return;
+      isScanning = true;
+
+      const scanBtn = document.getElementById('scan-btn');
+      const altBtn = document.getElementById('alt-verify-btn');
+      const scanLaser = document.getElementById('scan-laser');
+      const scanProgress = document.getElementById('scan-progress');
+      const scanLog = document.getElementById('scan-log');
+      const tapPill = document.getElementById('tap-instruction-pill');
+      const fpSvg = document.getElementById('fingerprint-svg');
+      const btnLabel = document.getElementById('scan-btn-label');
+
+      if (scanBtn) {
+        scanBtn.classList.remove('animate-pulse-ring');
+        scanBtn.classList.add('border-emerald-400', 'text-emerald-400');
+      }
+      if (altBtn) {
+        altBtn.disabled = true;
+        altBtn.textContent = 'MEMINDAI IDENTITAS...';
+        altBtn.classList.remove('bg-sky-500');
+        altBtn.classList.add('bg-emerald-400');
+      }
+      if (scanLaser) scanLaser.classList.remove('hidden');
+      if (tapPill) tapPill.classList.add('hidden');
+      if (fpSvg) fpSvg.classList.add('text-emerald-400');
+      if (btnLabel) btnLabel.textContent = 'SCANNING...';
+
+      // Tahap 1: Putar efek suara pemindaian biometrik futuristik (1.1 detik), JANGAN putar lagu birthday dulu
+      stopAllActiveAudioNodes();
+      playBiometricScanSfx();
+
+      if (scanProgress) scanProgress.style.width = '45%';
+      if (scanLog) scanLog.textContent = 'Status: Memverifikasi rekam jejak kerja keras Ko Dika...';
+
+      setTimeout(function() {
+        if (scanProgress) scanProgress.style.width = '100%';
+        if (scanLog) scanLog.textContent = 'Status: Anomali tingkat keren terdeteksi! 🚨';
+      }, 600);
+
+      setTimeout(function() {
+        document.body.classList.add('party-mode');
+        const topBar = document.getElementById('top-bar');
+        const plotBanner = document.getElementById('plot-twist-banner');
+        const countdownBar = document.getElementById('alert-countdown-bar');
+
+        if (topBar) topBar.classList.remove('hidden');
+        if (scanLaser) scanLaser.classList.add('hidden');
+        if (altBtn) altBtn.classList.add('hidden');
+        if (btnLabel) btnLabel.textContent = 'VERIFIED! 🎉';
+        if (plotBanner) plotBanner.classList.remove('hidden');
+
+        // Tahap 2: Putar alarm kejutan / plot-twist sting singkat (lagu birthday baru masuk di Tahap 3)
+        stopAllActiveAudioNodes();
+        playPlotTwistAlarmSfx();
+        launchConfetti(105);
+
+        if (countdownBar) {
+          countdownBar.style.transition = 'none';
+          countdownBar.style.width = '100%';
+          void countdownBar.offsetWidth;
+          countdownBar.style.transition = 'width 4.8s linear';
+          countdownBar.style.width = '0%';
+        }
+
+        alertTimeoutId = setTimeout(goToStageGacha, 4800);
+      }, 1200);
+    }
+
+    let hasEnteredStageGacha = false;
+    function goToStageGacha() {
+      if (hasEnteredStageGacha) return;
+      hasEnteredStageGacha = true;
+
+      if (alertTimeoutId) {
+        clearTimeout(alertTimeoutId);
+        alertTimeoutId = null;
+      }
+      const stageSec = document.getElementById('stage-security');
+      const stageGacha = document.getElementById('stage-gacha');
+      if (stageSec) stageSec.classList.add('hidden');
+      if (stageGacha) stageGacha.classList.remove('hidden');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+
+      // Tahap 3: Ledakkan backsound Happy Birthday versi UPBEAT & SUPER SEMANGAT (142 BPM) tepat saat layar kotak kejutan terbuka!
+      startUpbeatMusic(60);
+      launchConfetti(85);
+    }
+
+    // =========================================================================
+    // 4. SCREEN 2: MULTI-STAGE PRANK MYSTERY BOXES LOGIC
+    // =========================================================================
+    let gachaStep = 0;
+    let runawayDodgeCount = 0;
+    let isGachaProcessing = false;
+
+    function playPrankBoingSfx() {
+      const ctx = ensureAudioContext();
+      if (!ctx) return;
+      const now = ctx.currentTime;
+      playCleanTone({ freq: 520, endFreq: 210, type: 'sawtooth', startAt: now, duration: 0.16, gain: 0.11, filterFreq: 1900 });
+      playCleanTone({ freq: 290, endFreq: 150, type: 'triangle', startAt: now + 0.16, duration: 0.22, gain: 0.13, filterFreq: 1600 });
+    }
+
+    function playDodgeBlipSfx() {
+      const ctx = ensureAudioContext();
+      if (!ctx) return;
+      const now = ctx.currentTime;
+      playCleanTone({ freq: 587.33, endFreq: 987.77, type: 'sine', startAt: now, duration: 0.12, gain: 0.12, filterFreq: 3000 });
+    }
+
+    function shuffleMysteryBoxes() {
+      const grid = document.getElementById('gacha-grid');
+      if (!grid) return;
+      const boxes = Array.from(grid.children);
+      // Fisher-Yates shuffle with guaranteed visual swap
+      for (let i = boxes.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        const temp = boxes[i];
+        boxes[i] = boxes[j];
+        boxes[j] = temp;
+      }
+      boxes.forEach(function(box) {
+        box.classList.remove('shuffle-anim');
+        void box.offsetWidth;
+        box.classList.add('shuffle-anim');
+        grid.appendChild(box);
+      });
+    }
+
+    function handleMysteryBoxTap(boxEl) {
+      if (!boxEl || boxEl.disabled || isGachaProcessing) return;
+
+      const container = document.getElementById('gacha-container');
+      const subtitle = document.getElementById('gacha-subtitle');
+      const feedback = document.getElementById('gacha-feedback');
+      const resEmoji = document.getElementById('gacha-result-emoji');
+      const resTitle = document.getElementById('gacha-result-title');
+      const resDesc = document.getElementById('gacha-result-desc');
+      const nextCta = document.getElementById('gacha-next-cta');
+      const runawayBtn = document.getElementById('runaway-claim-btn');
+      const enterBtn = document.getElementById('enter-main-card-btn');
+
+      if (gachaStep === 0) {
+        // KETUKAN KOTAK PERTAMA: Prank Kunci Anti-Penuaan + Getar + Shuffle 3 Kotak
+        isGachaProcessing = true;
+        gachaStep = 1;
+
+        boxEl.disabled = true;
+        boxEl.classList.remove('animate-bounce-slow', 'border-amber-200', 'border-teal-200', 'border-rose-200');
+        boxEl.classList.add('border-coral', 'bg-rose-50', 'opacity-80');
+
+        const emojiSpan = boxEl.querySelector('.box-emoji');
+        const tagSpan = boxEl.querySelector('.box-tag');
+        if (emojiSpan) emojiSpan.textContent = '😜';
+        if (tagSpan) {
+          tagSpan.textContent = 'Zonk Seru!';
+          tagSpan.className = 'box-tag mt-2 text-[11px] font-bold text-white bg-coral px-2.5 py-0.5 rounded-full pointer-events-none';
+        }
+
+        if (container) {
+          container.classList.remove('shake-effect');
+          void container.offsetWidth;
+          container.classList.add('shake-effect');
+        }
+
+        playPrankBoingSfx();
+
+        if (feedback) feedback.classList.remove('hidden');
+        if (resEmoji) resEmoji.textContent = '🚨😜';
+        if (resTitle) resTitle.textContent = 'PRANK! Kotak Terkunci oleh Sistem Anti-Penuaan!';
+        if (resDesc) {
+          resDesc.innerHTML = 'Sistem cuma mendeteksi aura makin berwibawa &amp; makin bersinar ✨<br><strong class="text-coral">Posisi kotak baru saja diacak!</strong> Coba pilih 1 kotak lagi buat buka akses VIP!';
+        }
+        if (subtitle) {
+          subtitle.innerHTML = 'Waduh kena prank sistem! Coba ketuk <strong>1 kotak kejutan lainnya</strong> sekarang!';
+        }
+
+        setTimeout(function() {
+          shuffleMysteryBoxes();
+          isGachaProcessing = false;
+        }, 380);
+
+      } else if (gachaStep === 1) {
+        // KETUKAN KOTAK KEDUA: Misi Deteksi Senyum + Tombol Hadiah Menghindar 2 Kali
+        isGachaProcessing = true;
+        gachaStep = 2;
+
+        document.querySelectorAll('.gacha-box').forEach(function(b) {
+          b.disabled = true;
+          b.classList.remove('animate-bounce-slow');
+          if (b !== boxEl) b.classList.add('opacity-50');
+        });
+
+        boxEl.classList.remove('border-amber-200', 'border-teal-200', 'border-rose-200');
+        boxEl.classList.add('border-tealpop', 'bg-emerald-50', 'scale-105');
+
+        const emojiSpan = boxEl.querySelector('.box-emoji');
+        const tagSpan = boxEl.querySelector('.box-tag');
+        if (emojiSpan) emojiSpan.textContent = '🤩';
+        if (tagSpan) {
+          tagSpan.textContent = 'VIP Ketemu!';
+          tagSpan.className = 'box-tag mt-2 text-[11px] font-bold text-white bg-tealpop px-2.5 py-0.5 rounded-full pointer-events-none';
+        }
+
+        playFanfareSfx();
+        launchConfetti(60);
+
+        if (feedback) {
+          feedback.classList.remove('hidden', 'border-sunny');
+          feedback.classList.add('border-tealpop');
+        }
+        if (resEmoji) resEmoji.textContent = '😁🎁';
+        if (resTitle) resTitle.textContent = 'Misi Deteksi Senyum Ulang Tahun!';
+        if (resDesc) {
+          resDesc.textContent = 'Tombol hadiahnya agak malu-malu, coba tangkap dulu!';
+        }
+        if (subtitle) {
+          subtitle.innerHTML = 'Yeay ketemu! Sekarang tangkap tombol hadiah di bawah ini!';
+        }
+
+        runawayDodgeCount = 0;
+        if (nextCta) nextCta.classList.remove('hidden');
+        if (runawayBtn) {
+          runawayBtn.classList.remove('hidden');
+          runawayBtn.style.transform = 'translate(0px, 0px)';
+          runawayBtn.textContent = 'Klaim Hadiah Utama 🎁';
+        }
+        if (enterBtn) enterBtn.classList.add('hidden');
+
+        isGachaProcessing = false;
+      }
+    }
+
+    function handleRunawayButton() {
+      const runawayBtn = document.getElementById('runaway-claim-btn');
+      const enterBtn = document.getElementById('enter-main-card-btn');
+      const resDesc = document.getElementById('gacha-result-desc');
+      const resTitle = document.getElementById('gacha-result-title');
+      const resEmoji = document.getElementById('gacha-result-emoji');
+
+      if (runawayDodgeCount === 0) {
+        runawayDodgeCount = 1;
+        playDodgeBlipSfx();
+        if (runawayBtn) {
+          runawayBtn.style.transform = 'translate(54px, -10px) rotate(5deg)';
+          runawayBtn.textContent = 'Eits meleset! Coba lagi 😜';
+        }
+        if (resDesc) {
+          resDesc.textContent = 'Wkwk tombolnya kabur ke kanan! Coba tap sekali lagi!';
+        }
+      } else if (runawayDodgeCount === 1) {
+        runawayDodgeCount = 2;
+        playDodgeBlipSfx();
+        if (runawayBtn) {
+          runawayBtn.style.transform = 'translate(-54px, 8px) rotate(-5deg)';
+          runawayBtn.textContent = 'Hampir kena! Sekali lagi 🏃‍♂️💨';
+        }
+        if (resDesc) {
+          resDesc.textContent = 'Dikit lagi ketangkap! Ayo tap sekali lagi, Ko Dika!';
+        }
+      } else {
+        // Berhasil ditangkap! Buka tombol masuk kartu utama
+        playFanfareSfx();
+        launchConfetti(90);
+        if (runawayBtn) {
+          runawayBtn.style.transform = 'translate(0px, 0px)';
+          runawayBtn.classList.add('hidden');
+        }
+        if (enterBtn) enterBtn.classList.remove('hidden');
+        if (resEmoji) resEmoji.textContent = '🏆🎉';
+        if (resTitle) resTitle.textContent = 'VIP Birthday Access Terbuka!';
+        if (resDesc) {
+          resDesc.textContent = 'Mantap! Tombol berhasil ditangkap. Silakan buka kartu ucapan spesial dari Ame!';
+        }
+      }
+    }
+
+    let hasEnteredMainCard = false;
+    function goToMainCard() {
+      if (hasEnteredMainCard) return;
+      hasEnteredMainCard = true;
+
+      const stageGacha = document.getElementById('stage-gacha');
+      const stageMain = document.getElementById('stage-main-card');
+      if (stageGacha) stageGacha.classList.add('hidden');
+      if (stageMain) stageMain.classList.remove('hidden');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+
+      playFanfareSfx();
+      launchConfetti(110);
+    }
+
+    // =========================================================================
+    // 5. DUAL PHOTO POLAROID CAROUSEL (GOOGLE DRIVE PHOTOS)
+    // =========================================================================
+    const photoCaptions = [
+      'Ko Dika — Always Moving Forward ✨',
+      'Keep Shining & Enjoy Your Day 🚀'
+    ];
+    let currentPhotoIdx = 0;
+
+    function updatePolaroidSlide(newIndex) {
+      currentPhotoIdx = (newIndex + 2) % 2;
+      const slide0 = document.getElementById('photo-slide-0');
+      const slide1 = document.getElementById('photo-slide-1');
+      const dot0 = document.getElementById('dot-0');
+      const dot1 = document.getElementById('dot-1');
+      const counter = document.getElementById('photo-counter-text');
+      const caption = document.getElementById('polaroid-caption');
+
+      if (slide0 && slide1) {
+        if (currentPhotoIdx === 0) {
+          slide0.classList.remove('opacity-0');
+          slide0.classList.add('opacity-100');
+          slide1.classList.remove('opacity-100');
+          slide1.classList.add('opacity-0');
+        } else {
+          slide1.classList.remove('opacity-0');
+          slide1.classList.add('opacity-100');
+          slide0.classList.remove('opacity-100');
+          slide0.classList.add('opacity-0');
+        }
+      }
+
+      if (dot0 && dot1) {
+        dot0.className = currentPhotoIdx === 0 ? 'w-4 h-1.5 rounded-full bg-coral transition-all' : 'w-1.5 h-1.5 rounded-full bg-slate-300 transition-all';
+        dot1.className = currentPhotoIdx === 1 ? 'w-4 h-1.5 rounded-full bg-coral transition-all' : 'w-1.5 h-1.5 rounded-full bg-slate-300 transition-all';
+      }
+
+      if (counter) counter.textContent = (currentPhotoIdx + 1) + ' / 2';
+      if (caption) caption.textContent = photoCaptions[currentPhotoIdx];
+      playSfx(640, 'sine', 0.08, 0.08);
+    }
+
+    function nextPolaroidPhoto() {
+      updatePolaroidSlide(currentPhotoIdx + 1);
+    }
+
+    function prevPolaroidPhoto() {
+      updatePolaroidSlide(currentPhotoIdx - 1);
+    }
+
+    // =========================================================================
+    // 6. INTERACTIVE 3D FLIP PRAYER CARDS & BIRTHDAY CANDLE
+    // =========================================================================
+    let isCandleLit = true;
+
+    function blowOutCandle() {
+      if (!isCandleLit) return;
+      isCandleLit = false;
+
+      const flameGroup = document.getElementById('candle-flame-group');
+      const smokeGroup = document.getElementById('candle-smoke-group');
+      const wishBox = document.getElementById('wish-success-box');
+      const blowBtn = document.getElementById('blow-candle-btn');
+      const instruction = document.getElementById('candle-instruction');
+
+      if (flameGroup) flameGroup.classList.add('hidden');
+      if (smokeGroup) smokeGroup.classList.remove('hidden');
+      if (wishBox) wishBox.classList.remove('hidden');
+      if (blowBtn) blowBtn.classList.add('hidden');
+      if (instruction) instruction.textContent = 'Lilin berhasil ditiup! Semoga semua harapanmu terwujud!';
+
+      playFanfareSfx();
+      launchConfetti(95);
+    }
+
+    function relightCandle() {
+      isCandleLit = true;
+
+      const flameGroup = document.getElementById('candle-flame-group');
+      const smokeGroup = document.getElementById('candle-smoke-group');
+      const wishBox = document.getElementById('wish-success-box');
+      const blowBtn = document.getElementById('blow-candle-btn');
+      const instruction = document.getElementById('candle-instruction');
+
+      if (flameGroup) flameGroup.classList.remove('hidden');
+      if (smokeGroup) smokeGroup.classList.add('hidden');
+      if (wishBox) wishBox.classList.add('hidden');
+      if (blowBtn) blowBtn.classList.remove('hidden');
+      if (instruction) instruction.textContent = 'Ucapkan harapan terbaikmu dalam hati, lalu ketuk api lilin atau tombol tiup di bawah!';
+
+      playSfx(587.33, 'sine', 0.12, 0.09);
+    }
+
+    function triggerFinalSurprise() {
+      const couponCard = document.getElementById('special-coupon-card');
+      const btn = document.getElementById('final-surprise-btn');
+      if (couponCard) couponCard.classList.remove('hidden');
+      if (btn) {
+        btn.innerHTML = '<span class="pointer-events-none">🔥 Booster Aktif! Ketuk Lagi untuk Hujan Emoji 🎉</span>';
+      }
+      playFanfareSfx();
+      launchConfetti(100);
+      triggerEmojiRain();
+    }
+
+    // =========================================================================
+    // 7. ATTACH CLEAN NATIVE EVENT LISTENERS ON DOM READY
+    // =========================================================================
+    document.addEventListener('DOMContentLoaded', function() {
+      const scanBtn = document.getElementById('scan-btn');
+      const altVerifyBtn = document.getElementById('alt-verify-btn');
+      const skipAlertBtn = document.getElementById('skip-alert-btn');
+      const musicToggleBtn = document.getElementById('music-toggle-btn');
+      const runawayClaimBtn = document.getElementById('runaway-claim-btn');
+      const enterMainCardBtn = document.getElementById('enter-main-card-btn');
+      const photoTapArea = document.getElementById('photo-tap-area');
+      const prevPhotoBtn = document.getElementById('prev-photo-btn');
+      const nextPhotoBtn = document.getElementById('next-photo-btn');
+      const cakeArea = document.getElementById('cake-interactive-area');
+      const blowCandleBtn = document.getElementById('blow-candle-btn');
+      const relightBtn = document.getElementById('relight-btn');
+      const finalSurpriseBtn = document.getElementById('final-surprise-btn');
+
+      if (scanBtn) scanBtn.addEventListener('click', startVerification);
+      if (altVerifyBtn) altVerifyBtn.addEventListener('click', startVerification);
+      if (skipAlertBtn) skipAlertBtn.addEventListener('click', goToStageGacha);
+      if (musicToggleBtn) musicToggleBtn.addEventListener('click', toggleUpbeatMusic);
+      if (runawayClaimBtn) runawayClaimBtn.addEventListener('click', handleRunawayButton);
+      if (enterMainCardBtn) enterMainCardBtn.addEventListener('click', goToMainCard);
+
+      if (photoTapArea) photoTapArea.addEventListener('click', nextPolaroidPhoto);
+      if (prevPhotoBtn) {
+        prevPhotoBtn.addEventListener('click', function(e) {
+          e.stopPropagation();
+          prevPolaroidPhoto();
+        });
+      }
+      if (nextPhotoBtn) {
+        nextPhotoBtn.addEventListener('click', function(e) {
+          e.stopPropagation();
+          nextPolaroidPhoto();
+        });
+      }
+
+      document.querySelectorAll('.prayer-card').forEach(function(card) {
+        card.addEventListener('click', function() {
+          card.classList.toggle('flipped');
+          playSfx(card.classList.contains('flipped') ? 660 : 520, 'sine', 0.1, 0.08);
+        });
+      });
+
+      if (cakeArea) cakeArea.addEventListener('click', blowOutCandle);
+      if (blowCandleBtn) blowCandleBtn.addEventListener('click', blowOutCandle);
+      if (relightBtn) relightBtn.addEventListener('click', relightCandle);
+      if (finalSurpriseBtn) finalSurpriseBtn.addEventListener('click', triggerFinalSurprise);
+    });
+  </script>
+</body>
+</html>
